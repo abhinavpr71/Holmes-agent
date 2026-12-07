@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Coolvetica";
+  src: url("/fonts/Coolvetica_Hv_Comp.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --ink: #111111;
+  --charcoal: #262626;
+  --grey: #777777;
+  --line: #e8e8e6;
+  --off: #f8f8f6;
+
+  --font-display: "Coolvetica", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --container-max: 1200px;
+  --gutter: 32px;
+  --nav-height: 68px;
+}
