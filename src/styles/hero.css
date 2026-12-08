@@ -1,0 +1,648 @@
+.hero {
+  /* Height of the mascot, height of the input bar and its distance from the bottom. */
+  --mh: min(88svh, 880px);
+  --barH: clamp(84px, 9vw, 128px);
+  --bb: 5vh;
+
+  /*
+   * Paw masks for the two front images. They were traced by eye from the
+   * mascot and may need tuning if the paws look cut off.
+   */
+  --paw-left: polygon(
+    17.36% 57.99%,
+    23.73% 59.03%,
+    26.85% 61.81%,
+    25.46% 64.24%,
+    21.41% 65.28%,
+    16.2% 66.41%,
+    12.5% 65.8%,
+    11.57% 64.24%,
+    13.89% 61.2%
+  );
+  --paw-right: polygon(
+    63.08% 59.31%,
+    68.29% 59.9%,
+    69.79% 62.33%,
+    68.98% 65.8%,
+    66.55% 68.14%,
+    63.08% 68.58%,
+    60.76% 67.01%,
+    57.29% 64.41%,
+    54.86% 62.85%,
+    57.29% 61.81%,
+    60.19% 60.42%
+  );
+
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  border-bottom: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Navbar */
+
+.hero .hnav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+}
+
+.hero .hnav__left {
+  display: flex;
+  align-items: center;
+}
+
+.hero .hnav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.hero .hnav__brand svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.hero .hnav__divider {
+  width: 1px;
+  height: 34px;
+  margin: 0 18px;
+  background: var(--line);
+}
+
+.hero .hnav__tag {
+  color: var(--grey);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.hero .hnav__links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.hero .hnav__link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero .hnav__link--active {
+  font-weight: 800;
+}
+
+.hero .hnav__pill {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Mockup note */
+
+.hero__note {
+  position: absolute;
+  top: 112px;
+  right: 48px;
+  z-index: 3;
+  max-width: 260px;
+  margin: 0;
+  color: var(--grey);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* Idle copy */
+
+.hero__intro {
+  position: absolute;
+  top: 19vh;
+  left: 48px;
+  z-index: 3;
+  width: min(50vw, 760px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero__headline {
+  margin: 0 0 22px;
+  color: var(--ink);
+  font-size: clamp(52px, 7.6vw, 124px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.tw-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tw-char {
+  position: relative;
+  opacity: 0;
+}
+
+.tw-char.is-on {
+  opacity: 1;
+}
+
+.tw-char.is-current::after {
+  content: "";
+  position: absolute;
+  top: 0.08em;
+  right: -0.07em;
+  bottom: 0.06em;
+  width: 0.07em;
+  background: var(--ink);
+}
+
+.tw-char.is-end::after {
+  animation: hero-caret 1.1s steps(1) 3 forwards;
+}
+
+@keyframes hero-caret {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero__sub {
+  max-width: 430px;
+  margin: 0;
+  color: var(--grey);
+  font-size: 20px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.hero__sub.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 5vh;
+  left: 48px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.hero__mouse {
+  position: relative;
+  width: 28px;
+  height: 44px;
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+
+.hero__mouse::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.hero.is-chatting .hero__intro,
+.hero.is-chatting .hero__scroll {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Mascot */
+
+.mascot {
+  position: absolute;
+  bottom: calc(var(--bb) + var(--barH) - var(--mh) * 0.362);
+  left: 73vw;
+  z-index: 1;
+  height: var(--mh);
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease;
+}
+
+.mascot--front {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mascot__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot--front .mascot__img {
+  position: absolute;
+  inset: 0;
+}
+
+.mascot__paw--left {
+  clip-path: var(--paw-left);
+}
+
+.mascot__paw--right {
+  clip-path: var(--paw-right);
+}
+
+.mascot__lid {
+  position: absolute;
+  background: #141414;
+  border-radius: 50%;
+  transform: scaleY(0);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.mascot__lid.is-blinking {
+  animation: hero-blink 150ms ease-in-out;
+}
+
+@keyframes hero-blink {
+  0%,
+  100% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Chat */
+
+.chat {
+  position: absolute;
+  bottom: 5vh;
+  left: 48px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(560px, 44vw);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero.is-chatting .chat {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.chat__user,
+.chat__bubble,
+.chat__card,
+.chat__chip {
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+}
+
+.chat__user {
+  align-self: flex-end;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 26px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat__card {
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+.chat__card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 26px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat__check {
+  display: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.chat__card.is-done .chat__check {
+  display: block;
+}
+
+.chat__label {
+  flex: 1;
+}
+
+.chat__chevron {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.chat__card-toggle[aria-expanded="true"] .chat__chevron {
+  transform: rotate(180deg);
+}
+
+.chat__steps {
+  margin: 0;
+  padding: 0 26px 18px;
+  color: var(--grey);
+  font-size: 17px;
+  list-style: none;
+}
+
+.chat__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.chat__dot {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1.5px solid #bbb;
+  border-radius: 50%;
+}
+
+.chat__steps li.is-done {
+  color: var(--ink);
+}
+
+.chat__steps li.is-done .chat__dot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.chat__bubble {
+  margin: 0;
+  padding: 20px 26px;
+  border-radius: 26px;
+  font-size: 20px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chat__chip {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chat__chip:disabled {
+  color: #aaa;
+  cursor: default;
+}
+
+.hero [hidden] {
+  display: none !important;
+}
+
+/* Input bar */
+
+.ask {
+  position: absolute;
+  bottom: var(--bb);
+  left: 73vw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(46vw, 720px);
+  height: var(--barH);
+  padding: 0 20px 0 clamp(24px, 3vw, 48px);
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.14);
+  transform: translateX(-50%);
+}
+
+.ask:focus-within {
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.14),
+    0 0 0 2px var(--ink);
+}
+
+.ask__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(20px, 2.3vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ask__input::placeholder {
+  color: #8a8a88;
+  opacity: 1;
+}
+
+.ask__go {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 5.6vw, 80px);
+  height: clamp(56px, 5.6vw, 80px);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.ask__go svg {
+  width: 44%;
+  height: 44%;
+}
+
+.ask__go:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Mobile */
+
+@media (max-width: 1339px) {
+  /*
+   * The full nav (tagline + four links + pill) only fits comfortably on wide
+   * desktop. Drop the secondary tagline before the links start to wrap.
+   */
+  .hero .hnav__tag,
+  .hero .hnav__divider {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero .hnav__links a:not(.hnav__pill) {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero .hnav {
+    padding: 20px;
+  }
+
+  .hero .hnav__tag,
+  .hero .hnav__divider,
+  .hero .hnav__links a:not(.hnav__pill) {
+    display: none;
+  }
+
+  .hero .hnav__brand {
+    font-size: 28px;
+  }
+
+  .hero .hnav__pill {
+    height: 46px;
+    padding: 0 22px;
+    font-size: 17px;
+  }
+
+  .hero__intro {
+    top: 104px;
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+
+  .hero__sub {
+    font-size: 18px;
+  }
+
+  .hero__scroll,
+  .hero__note {
+    display: none;
+  }
+
+  .hero {
+    --mh: 54svh;
+    --bb: 16px;
+  }
+
+  .mascot {
+    left: 50%;
+  }
+
+  .ask {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+    transform: none;
+  }
+
+  .chat {
+    right: 16px;
+    bottom: 118px;
+    left: 16px;
+    width: auto;
+  }
+
+  .hero.is-chatting .mascot {
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero .tw-char.is-current::after {
+    display: none;
+  }
+}
