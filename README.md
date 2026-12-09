@@ -5,6 +5,8 @@ Holmes turns scattered information about subnets, projects and teams into connec
 
 Built for the 2026 Bittensor Global Hackathon.
 
+**Live:** https://holmes-agent-bittensor.vercel.app/
+
 > **Status:** in active development. The landing page and interface foundation are built. The investigation graph, evidence-backed reports and the Graveyard are planned or in progress and are not yet complete.
 
 ## The problem
