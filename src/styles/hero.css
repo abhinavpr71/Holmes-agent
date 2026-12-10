@@ -72,9 +72,9 @@
   text-decoration: none;
 }
 
-.hero .hnav__brand svg {
-  width: 34px;
-  height: 34px;
+.hero .hnav__brand img {
+  width: auto;
+  height: 46px;
   flex: none;
 }
 
@@ -581,6 +581,10 @@
 
   .hero .hnav__brand {
     font-size: 28px;
+  }
+
+  .hero .hnav__brand img {
+    height: 38px;
   }
 
   .hero .hnav__pill {
