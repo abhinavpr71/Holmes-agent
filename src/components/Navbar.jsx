@@ -1,5 +1,5 @@
 const LINKS = [
-  { label: "Product", href: "#hero", active: true },
+  { label: "Product", href: "#product", active: true },
   { label: "How it works", href: "#hero" },
   { label: "Technology", href: "#hero" },
   { label: "Docs", href: "#hero" },

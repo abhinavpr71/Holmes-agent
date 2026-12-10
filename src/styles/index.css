@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./button.css";
-@import "./preview.css";
 
 *,
 *::before,
