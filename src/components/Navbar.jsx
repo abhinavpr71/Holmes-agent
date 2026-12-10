@@ -1,3 +1,5 @@
+import logo from "../assets/logo/holmes-logo.png";
+
 const LINKS = [
   { label: "Product", href: "#product", active: true },
   { label: "How it works", href: "#hero" },
@@ -9,17 +11,8 @@ export default function Navbar() {
   return (
     <nav className="hnav" aria-label="Primary">
       <div className="hnav__left">
-        <a className="hnav__brand" href="#hero">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <circle cx="10" cy="10" r="6.5" />
-            <path d="m15 15 6 6" strokeLinecap="round" strokeWidth="2.6" />
-          </svg>
+        <a className="hnav__brand" href="#hero" aria-label="Holmes home">
+          <img src={logo} alt="" width="66" height="46" />
           <span>Holmes</span>
         </a>
         <span className="hnav__divider" aria-hidden="true" />
