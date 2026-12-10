@@ -128,10 +128,10 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="hero__scroll">
+        <a className="hero__scroll" href="#product">
           <span className="hero__mouse" aria-hidden="true" />
           <span>Scroll to see what Holmes does</span>
-        </div>
+        </a>
 
         <Mascot />
 
