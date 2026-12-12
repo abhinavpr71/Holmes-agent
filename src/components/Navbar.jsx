@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "../assets/logo/holmes-logo.png";
 
 const LINKS = [
@@ -30,9 +31,9 @@ export default function Navbar() {
             {link.label}
           </a>
         ))}
-        <a className="hnav__pill" href="#hero">
+        <Link className="hnav__pill" to="/app">
           Open Holmes
-        </a>
+        </Link>
       </div>
     </nav>
   );
